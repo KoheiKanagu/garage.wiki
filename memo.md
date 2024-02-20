@@ -97,10 +97,8 @@ touch packages/$NEW_PACKAGE/lib/features/home/presentation/home_page.dart
 Build Archive
 
 ```sh
-melos run clean --no-select && \
-melos run pub:get && \
-melos run check && \
 melos run build:ipa:prod:upload
+
 melos run build:appbundle:prod:upload
 ```
 
