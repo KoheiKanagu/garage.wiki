@@ -88,20 +88,6 @@ touch packages/$NEW_PACKAGE/lib/features/home/presentation/home_page.dart
 - `REVERSED_CLIENT_ID` を URL スキームに追加
 - エンコードした AppID を URL スキームに追加
 
-## リリース手順
-
-```sh
-./release_app.sh listen_to_music_by_location
-```
-
-Build Archive
-
-```sh
-melos run build:ipa:prod:upload
-
-melos run build:appbundle:prod:upload
-```
-
 ## 　ストアスクリーンショット
 
 `main_screenshot.dart`
