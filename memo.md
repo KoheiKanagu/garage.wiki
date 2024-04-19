@@ -15,7 +15,7 @@
 
 ```sh
 # テナントIDが foo-1234567890 の場合
-database=loca-music
+database=foo-1234567890
 
 firebase use prod
 firebase firestore:databases:create $database \
