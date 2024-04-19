@@ -9,6 +9,46 @@
 <https://console.cloud.google.com/customer-identity/tenants?project=kingu-garage-dev>
 <https://console.cloud.google.com/customer-identity/tenants?project=kingu-garage-prod>
 
+#### for Apple
+
+- Identifiers の App IDs
+  - App Attest
+  - Push Notifications
+  - Sign In with Apple
+- Identifiers の Services IDs
+  - dev
+    - Domains and Subdomains は `kingu-garage-dev.web.app,kingu-garage-dev.firebaseapp.com`
+    - Return URLs は`https://kingu-garage-dev.firebaseapp.com/__/auth/handler`
+  - prod
+    - Domains and Subdomains は `kingu-garage-prod.web.app,kingu-garage-prod.firebaseapp.com`
+    - Return URLs は`https://kingu-garage-prod.firebaseapp.com/__/auth/handler`
+- Keys で Sign In with Apple
+
+## OAuth 2.0 クライアント ID
+
+手動で作成する必要がある？
+
+- <https://console.cloud.google.com/apis/credentials?project=kingu-garage-dev>
+- <https://console.cloud.google.com/apis/credentials?project=kingu-garage-prod>
+
+### Firebase
+
+WIP
+
+```sh
+BUNDLE_ID=dev.kingu.example
+PACKAGE_NAME=dev.kingu.example
+NICKNAME=example
+
+firebase use prod
+firebase apps:create ios --bundle-id $BUNDLE_ID $NICKNAME
+firebase apps:create android --package-name $PACKAGE_NAME $NICKNAME
+
+firebase use dev
+firebase apps:create ios --bundle-id "$BUNDLE_ID.dev" $NICKNAME
+firebase apps:create android --package-name "$PACKAGE_NAME.dev" $NICKNAME
+```
+
 ### Firestore
 
 - Identity Platform で作ったテナント ID から末尾のランダムな文字列を除いたものをデータベース名として作成する
